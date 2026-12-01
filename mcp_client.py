@@ -35,7 +35,7 @@ class MCPClient:
         self._session = await self._exit_stack.enter_async_context(
             ClientSession(_stdio, _write)
         )
-        await self._session.initialize()
+        await self.session().initialize()
 
     def session(self) -> ClientSession:
         if self._session is None:
